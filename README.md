@@ -33,6 +33,12 @@ MacOS
 ```brew install gettext && brew install openssl```
 To compile on mac you need to edit the Makefile to point to openssl@3 within the homebrew install dir
 
+FreeBSD
+```
+pkg install gettext
+```
+FreeBSD includes OpenSSL in base, it only requires to install gettext via ports or pkg. A custom BSDmakefile is provided for build and installation.
+
 ## Author
 Alexia Michelle
 

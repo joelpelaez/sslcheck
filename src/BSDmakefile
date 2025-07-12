@@ -1,0 +1,46 @@
+# Makefile for sslcheck
+# https://github.com/alexiarstein/sslcheck
+# If you're building on macOS, be sure to install gettext and openssl.
+# Maintained by Alexia Michelle
+# Modified by Joel Pelaez Jorge for FreeBSD
+
+CC = cc
+CFLAGS = -Wall -O2 -I/usr/local/include
+LDFLAGS = -L/usr/local/lib
+LIBS = -lssl -lcrypto -lintl
+
+OUTPUT = sslcheck
+SOURCES = sslcheck.c
+
+UNAME_S := $(shell uname -s)
+PREFIX = /usr/local
+DOMAIN = sslcheck
+LOCALEDIR = ${PREFIX}/share/locale
+BINDIR = ${PREFIX}/bin
+POFILES = es fr en it
+
+all: sslcheck mo
+
+sslcheck: sslcheck.c
+	@echo "Compiling for: ${UNAME_S}"
+	${CC} ${CFLAGS} -o ${OUTPUT} ${SOURCES} ${LDFLAGS} ${LIBS}
+
+mo:
+	@echo "Compiling translation files..."
+	@for lang in ${POFILES}; do \
+		echo "  $$lang"; \
+		msgfmt $$lang.po -o $$lang.mo; \
+	done
+
+install: all
+	@echo "Installing binary to ${BINDIR}"
+	install -D -m 755 sslcheck ${DESTDIR}${BINDIR}/sslcheck
+	@echo "Installing locales to ${LOCALEDIR}"
+	@for lang in ${POFILES}; do \
+		mkdir -p ${DESTDIR}${LOCALEDIR}/$$lang/LC_MESSAGES; \
+		install -m 644 $$lang.mo ${DESTDIR}${LOCALEDIR}/$$lang/LC_MESSAGES/${DOMAIN}.mo; \
+	done
+
+clean:
+	@rm -f sslcheck *.mo *~
+	@echo "Clean complete."
