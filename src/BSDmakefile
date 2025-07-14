@@ -23,7 +23,7 @@ all: sslcheck mo
 
 sslcheck: sslcheck.c
 	@echo "Compiling for: ${UNAME_S}"
-	${CC} ${CFLAGS} -o ${OUTPUT} ${SOURCES} ${LDFLAGS} ${LIBS}
+	${CC} ${CFLAGS} -DLOCALE_PATH=\"${LOCALEDIR}\" -o ${OUTPUT} ${SOURCES} ${LDFLAGS} ${LIBS}
 
 mo:
 	@echo "Compiling translation files..."
@@ -34,7 +34,8 @@ mo:
 
 install: all
 	@echo "Installing binary to ${BINDIR}"
-	install -D -m 755 sslcheck ${DESTDIR}${BINDIR}/sslcheck
+	@mkdir -p ${DESTDIR}${BINDIR}
+	install -m 755 sslcheck ${DESTDIR}${BINDIR}/sslcheck
 	@echo "Installing locales to ${LOCALEDIR}"
 	@for lang in ${POFILES}; do \
 		mkdir -p ${DESTDIR}${LOCALEDIR}/$$lang/LC_MESSAGES; \
