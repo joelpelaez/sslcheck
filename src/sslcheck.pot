@@ -17,69 +17,74 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: sslcheck.c:58 sslcheck.c:64
+#: sslcheck.c:59 sslcheck.c:65
 #, c-format
 msgid "SSLCHECK %s (%s, %s)\n"
 msgstr ""
 
-#: sslcheck.c:66
+#: sslcheck.c:67
 #, c-format
 msgid ""
 "sslcheck <domain>         prints domain and remainder of days until cert "
 "expires\n"
 msgstr ""
 
-#: sslcheck.c:67
+#: sslcheck.c:68
 #, c-format
 msgid "-s --short <domain>       prints only the days\n"
 msgstr ""
 
-#: sslcheck.c:68
+#: sslcheck.c:69
 #, c-format
 msgid "-j --json <domain>        prints output as JSON\n"
 msgstr ""
 
-#: sslcheck.c:69
+#: sslcheck.c:70
 #, c-format
 msgid "-p --port <port>          use custom port instead of 443\n"
 msgstr ""
 
-#: sslcheck.c:70
+#: sslcheck.c:71
 #, c-format
 msgid "-h --help                 prints this menu\n"
 msgstr ""
 
-#: sslcheck.c:71
+#: sslcheck.c:72
 #, c-format
 msgid "-v --version              prints version\n"
 msgstr ""
 
-#: sslcheck.c:138
+#: sslcheck.c:150
 #, c-format
 msgid "Error creating SSL context\n"
 msgstr ""
 
-#: sslcheck.c:153
+#: sslcheck.c:165
 #, c-format
 msgid "Error getting SSL object\n"
 msgstr ""
 
-#: sslcheck.c:166
+#: sslcheck.c:178
 #, c-format
 msgid "Error connecting to %s\n"
 msgstr ""
 
-#: sslcheck.c:177
+#: sslcheck.c:189
 #, c-format
 msgid "No certificate found for %s\n"
 msgstr ""
 
-#: sslcheck.c:188
+#: sslcheck.c:212
 #, c-format
 msgid "Could not calculate certificate expiration\n"
 msgstr ""
 
-#: sslcheck.c:195
+#: sslcheck.c:219
 #, c-format
 msgid "Domain: %s | Days until Certification expires: %d\n"
+msgstr ""
+
+#: sslcheck.c:201
+#, c-format
+msgid "Certificate doesn't match with hostname\n"
 msgstr ""

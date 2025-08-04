@@ -14,6 +14,7 @@
 #include <locale.h>
 #include <libintl.h>
 #include <openssl/ssl.h>
+#include <openssl/x509v3.h>
 #include <openssl/err.h>
 #include "sslcheck.h"
 
@@ -81,6 +82,11 @@ int days_until_expiration(X509 *cert) {
     ASN1_TIME_diff(&days, &seconds, asn1_now, notAfter);
     ASN1_TIME_free(asn1_now);
     return days;
+}
+
+// Valida si el dominio solicitado se encuentra en el certificado
+int hostname_in_certificate(X509 *cert, const char *hostname) {
+    return X509_check_host(cert, hostname, 0, 0, NULL);
 }
 
 int main(int argc, char **argv) {
@@ -184,6 +190,18 @@ int main(int argc, char **argv) {
         BIO_free_all(bio);
         SSL_CTX_free(ctx);
         return EXIT_FAILURE;
+    }
+
+    int valid_name = hostname_in_certificate(cert, hostname);
+    if (!valid_name) {
+        if (json_output) {
+            printf("{\"domain\": \"%s\", \"days\": null}\n", hostname);
+        }
+        else
+            fprintf(stderr, _("Certificate doesn't match with hostname\n"));
+        BIO_free_all(bio);
+	SSL_CTX_free(ctx);
+	return EXIT_FAILURE;
     }
 
     int days = days_until_expiration(cert);
